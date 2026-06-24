@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "salopulse-django"
+description = "SaloPulse SDK for Django — error, performance and SQL monitoring."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+authors = [{ name = "SaloPulse" }]
+keywords = ["monitoring", "apm", "django", "observability", "salopulse"]
+dynamic = ["version"]
+dependencies = []
+
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Framework :: Django",
+    "Framework :: Django :: 4.0",
+    "Framework :: Django :: 5.0",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Monitoring",
+]
+
+[project.urls]
+Homepage = "https://salopulse.com"
+Source = "https://github.com/mersieS/salopulse-django"
+
+[project.optional-dependencies]
+django = ["Django>=4.0"]
+dev = ["Django>=4.0", "pytest>=7.0"]
+
+[tool.setuptools.dynamic]
+version = { attr = "salopulse_django.version.VERSION" }
+
+[tool.setuptools.packages.find]
+include = ["salopulse_django*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

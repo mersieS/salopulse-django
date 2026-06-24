@@ -1,0 +1,7 @@
+
+[dev]
+Django>=4.0
+pytest>=7.0
+
+[django]
+Django>=4.0
