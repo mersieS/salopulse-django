@@ -47,7 +47,6 @@ class SalopulseMiddleware:
                 )
                 self.client.flush_request_scope_events()
             except Exception:
-                # Never let SDK errors propagate.
                 pass
             request_context.clear()
 
@@ -60,10 +59,8 @@ class SalopulseMiddleware:
                 )
         except Exception:
             pass
-        # Return None so Django continues its normal exception handling.
         return None
 
-    # --- Helpers -------------------------------------------------------------
 
     def _db_wrapper(self):
         try:

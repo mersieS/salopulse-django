@@ -37,7 +37,6 @@ def make_wrapper(client=None):
                     duration_ms = (time.monotonic() - start) * 1000
                     client.capture_sql(query=sql, duration_ms=duration_ms)
             except Exception:
-                # Never let instrumentation break a query.
                 pass
 
     return wrapper

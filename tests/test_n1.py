@@ -38,7 +38,6 @@ def test_n1_detected_when_threshold_reached(client):
     sql_events = [e for e in captured if e["type"] == "sql"]
     assert len(sql_events) == 3
     assert all(e["data"]["n1_detected"] is True for e in sql_events)
-    # sequence numbers are 1-based and ordered
     assert [e["data"]["sequence"] for e in sql_events] == [1, 2, 3]
 
 

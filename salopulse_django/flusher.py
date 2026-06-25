@@ -34,7 +34,6 @@ class Flusher:
                             type(exc).__name__, exc
                         )
                     )
-            # Interruptible sleep.
             self._stop.wait(self._interval)
 
     def flush_once(self):

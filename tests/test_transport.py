@@ -55,7 +55,6 @@ def test_4xx_not_retried(monkeypatch):
 def test_5xx_retried_then_gives_up(monkeypatch):
     t, sleeps = make_transport(monkeypatch, [500, 503, 500])
     assert t.send_batch([{"a": 1}]) is False
-    # 2 backoff sleeps before giving up at attempt 3.
     assert sleeps == [0.5, 1.0]
 
 

@@ -21,7 +21,7 @@ def start(endpoint, http_method, source="http", request_id=None, parent_request_
         "endpoint": endpoint,
         "http_method": http_method,
         "source": source,
-        "sql_events": [],  # list of (event, fingerprint)
+        "sql_events": [],
         "sql_fingerprint_counts": defaultdict(int),
         "started_at": time.monotonic(),
         "user": None,
@@ -59,8 +59,6 @@ def record_sql_event(event, fingerprint):
     ctx = current()
     if ctx is None:
         return False
-    # 1-based capture position so the backend can reconstruct query order; the
-    # whole batch shares one enqueue timestamp.
     data = event.get("data")
     if isinstance(data, dict):
         data["sequence"] = len(ctx["sql_events"]) + 1

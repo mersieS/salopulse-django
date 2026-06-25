@@ -9,7 +9,6 @@ from salopulse_django.client import Client, _map_dialect
 
 @pytest.fixture
 def client(monkeypatch):
-    # Stub the transport so the background flusher / flush() never hit the network.
     monkeypatch.setattr(
         "salopulse_django.transport.Transport.send_batch",
         lambda self, events: True,
@@ -37,9 +36,8 @@ def test_envelope_shape(client):
     assert env["release"] == "v1.2.3"
     assert env["service"] == "checkout"
     assert env["sdk"] == {"version": salopulse_django.__version__, "platform": "django"}
-    assert "request_id" not in env  # None compacted out when no context
+    assert "request_id" not in env
     assert env["database_dialect"] == "postgres"
-    # ISO8601 with ms, UTC (Z suffix)
     assert re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$", env["timestamp"])
 
 
@@ -69,7 +67,6 @@ def test_disabled_on_invalid_dsn():
     c.reset()
     salopulse_django.init(dsn="not-a-dsn")
     assert c.disabled() is True
-    # capture is a safe no-op
     c.capture_message("x")
     c.reset()
 

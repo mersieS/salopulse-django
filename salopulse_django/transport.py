@@ -29,7 +29,6 @@ class Transport:
         self._sdk_version = sdk_version
         self._logger = logger
         self._url = dsn.ingest_url
-        # urllib uses a single timeout; use the larger read timeout.
         self._timeout = max(open_timeout, read_timeout)
 
     def send_batch(self, events):

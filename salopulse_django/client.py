@@ -28,7 +28,6 @@ _KNOWN_RELEASE_META = ("sha", "deployed_by", "previous_release")
 
 def _iso8601_ms():
     now = datetime.datetime.now(datetime.timezone.utc)
-    # ISO8601 with millisecond precision, UTC. e.g. 2026-06-25T10:20:30.123Z
     return now.strftime("%Y-%m-%dT%H:%M:%S.") + "{0:03d}Z".format(now.microsecond // 1000)
 
 
@@ -56,7 +55,6 @@ class Client:
         self.flusher = None
         self.dsn = None
 
-    # --- Lifecycle -----------------------------------------------------------
 
     def init(self, options=None):
         options = options or {}
@@ -89,7 +87,6 @@ class Client:
 
     def _apply_options(self, options):
         cfg = self.configuration
-        # Accept both Ruby-style and Pythonic option names.
         aliases = {
             "service": "service_name",
             "service_name": "service_name",
@@ -110,7 +107,6 @@ class Client:
             self.configuration and self.configuration.enabled
         )
 
-    # --- Capture API ---------------------------------------------------------
 
     def capture_sql(self, query, duration_ms, rows_returned=None):
         if self.disabled():
@@ -222,12 +218,10 @@ class Client:
         if request_params is not None:
             data["request_params"] = request_params
         if ctx:
-            # SQL spans recorded for this request plus the request span itself.
             data["span_count"] = len(ctx["sql_events"]) + 1
 
         self._enqueue(self.build_event("performance", data, ctx))
 
-    # --- Request scope -------------------------------------------------------
 
     def flush_request_scope_events(self):
         ctx = request_context.current()
@@ -240,7 +234,6 @@ class Client:
                 event["data"]["n1_detected"] = True
             self._enqueue(event)
 
-    # --- Context helpers -----------------------------------------------------
 
     def set_user(self, attrs):
         request_context.set_user(attrs)
@@ -248,7 +241,6 @@ class Client:
     def set_tag(self, key, value):
         request_context.set_tag(key, value)
 
-    # --- Lifecycle -----------------------------------------------------------
 
     def flush(self, timeout=5):
         if self.disabled():
@@ -278,7 +270,6 @@ class Client:
         self._initialized = False
         self._deploy_announced = False
 
-    # --- Event construction --------------------------------------------------
 
     def build_event(self, type, data, ctx, extra_envelope=None):
         envelope = {
@@ -293,7 +284,6 @@ class Client:
         envelope = _compact(envelope)
         return {"type": type, "data": data, "envelope": envelope}
 
-    # --- Internals -----------------------------------------------------------
 
     def _announce_deploy(self):
         try:
